@@ -1,110 +1,114 @@
 # Deployment
 
-The [CD workflow](../.github/workflows/deploy.yml) rsyncs `services/policy-search/`
-to the server and restarts the systemd service whenever those files change on `main`
-(or when run manually from the Actions tab). It logs in over SSH with a dedicated key.
+All integrations run on one VM in a single Gunicorn process on
+port 80. The systemd unit is [`integrations`](integrations.service), running as `www-data`.
+[`services/gateway.py`](../services/gateway.py) routes by path: `/rek/*` goes to
+rek-search and everything else to policy-search.
 
-This is a **one-time server setup** guide. Once it's done, deploys are automatic.
+The [CD workflow](../.github/workflows/deploy.yml) rsyncs `services/` to
+`/opt/integrations/services/` and `deploy/` to `/opt/integrations/deploy/`, then
+restarts `integrations`. It runs on every push to `main` that touches those folders,
+or manually from the Actions tab.
 
-## 1. GitHub repository secrets
+This guide is the **one-time server setup**.
 
-Settings → Secrets and variables → Actions → *New repository secret*:
+## 1. GitHub secrets and deploy key
 
-| Secret           | Value                                  |
-| ---------------- | -------------------------------------- |
-| `DEPLOY_HOST`    | `158.39.201.47`                        |
-| `DEPLOY_USER`    | `deploy`                               |
-| `DEPLOY_SSH_KEY` | the **private** key (full file, incl. header/footer lines) |
-
-## 2. Dedicated deploy SSH key
-
-Generate a key pair *for CI only* (no passphrase, since CI is non-interactive):
+Generate an SSH key pair for CI only, without a passphrase:
 
 ```sh
 ssh-keygen -t ed25519 -f deploy_key -C "github-actions-deploy" -N ""
 ```
 
-- Put the contents of `deploy_key` (private) into the `DEPLOY_SSH_KEY` secret.
-- Append `deploy_key.pub` to the deploy user's `~/.ssh/authorized_keys` on the server (step 3).
-- Delete the local copies afterwards.
+Settings → Secrets and variables → Actions → *New repository secret*:
 
-## 3. Deploy user + directories (run on the server, as root/sudo)
+| Secret           | Value                                                      |
+| ---------------- | ---------------------------------------------------------- |
+| `DEPLOY_HOST`    | `IP`                                            |
+| `DEPLOY_USER`    | `deploy_user`                                                   |
+| `DEPLOY_SSH_KEY` | contents of `deploy_key` (full file, incl. header/footer)  |
+
+`deploy_key.pub` goes on the server in step 2. Delete both local copies afterwards.
+
+## 2. Deploy user and directories (on the server)
 
 ```sh
-# Dedicated unprivileged user that owns the code and runs the deploy.
 sudo adduser --disabled-password --gecos "" deploy
-
-# Authorize the CI public key.
 sudo install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 echo "<contents of deploy_key.pub>" | sudo tee -a /home/deploy/.ssh/authorized_keys
-sudo chown deploy:deploy /home/deploy/.ssh/authorized_keys
 sudo chmod 600 /home/deploy/.ssh/authorized_keys
+sudo chown deploy:deploy /home/deploy/.ssh/authorized_keys
 
-# Target directory, owned by the deploy user so rsync can write.
-sudo mkdir -p /opt/integrations/services/policy-search
-sudo chown -R deploy:deploy /opt/integrations
+# Targets, owned by deploy so rsync can write.
+sudo install -d -o deploy -g deploy /opt/integrations /opt/integrations/services /opt/integrations/deploy
 ```
 
-Synced files keep their default modes (files `644`, dirs `755`), so the `www-data`
-service user can read and execute them. Secrets are **not** synced — see step 6.
+Synced files keep their default modes (`644`/`755`), so `www-data` can read them.
 
-## 4. Passwordless restart (narrow sudoers grant)
+## 3. Passwordless restart (narrow sudoers grant)
 
-The deploy user must restart the service without a password, but nothing more.
+The deploy user may restart the service and nothing else:
 
 ```sh
-# Confirm the systemctl path first; some distros use /bin/systemctl.
-command -v systemctl
-
-# Create the drop-in (must be mode 0440). Adjust the path if needed.
-echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart policy-search' \
+command -v systemctl   # adjust the path below if it is not /usr/bin/systemctl
+echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart integrations' \
   | sudo tee /etc/sudoers.d/deploy
 sudo chmod 440 /etc/sudoers.d/deploy
-sudo visudo -c   # validate syntax
+sudo visudo -c
 ```
 
-## 5. Python dependencies (one-time, and after any requirements change)
+## 4. First deploy and Python dependencies
 
-The CD pipeline syncs `requirements.txt` but does **not** install it (deploys stay
-lean and don't need broad sudo). Install dependencies once:
+Run the **Deploy** workflow once from the Actions tab. It syncs the files, and its
+restart step fails because the unit is not installed yet; that's expected. Then install
+the dependencies: Flask and gunicorn, since rek-search is stdlib-only.
 
 ```sh
-sudo pip install -r /opt/integrations/services/policy-search/requirements.txt
-# or install gunicorn + Flask via your package manager to match /usr/bin/gunicorn
+sudo pip install -r /opt/integrations/services/policy-search/requirements.txt \
+                 -r /opt/integrations/services/rek-search/requirements.txt
 ```
 
-Re-run this manually whenever `requirements.txt` changes.
+CD syncs `requirements.txt` but does **not** install it, so deploys need no broad sudo.
+Re-run this command whenever a `requirements.txt` changes. The unit calls
+`/usr/bin/gunicorn`, so make sure that path exists or change `ExecStart`.
 
-## 6. Environment file (server-only secrets)
+## 5. Optional settings (server-only)
+
+Nothing is required. To override defaults, create `/opt/integrations/.env`. CD never
+syncs or deletes this file.
 
 ```sh
-sudo -u deploy tee /opt/integrations/services/policy-search/.env >/dev/null <<'EOF'
-FLASK_ENV=production
-FLASK_DEBUG=False
+sudo -u deploy tee /opt/integrations/.env >/dev/null <<'EOF'
+# policy-search data file; relative paths resolve against services/policy-search/
 DATA_FILE=policies.json
 EOF
-sudo chmod 640 /opt/integrations/services/policy-search/.env
+sudo chmod 640 /opt/integrations/.env
 ```
 
-`.env` is excluded from rsync, so deploys never overwrite or delete it.
-
-## 7. Install and start the service
+## 6. Install and start the unit
 
 ```sh
-sudo cp /opt/integrations/services/policy-search/../../deploy/policy-search.service \
-        /etc/systemd/system/policy-search.service
-# (or copy deploy/policy-search.service from a checkout of the repo)
+sudo nano /opt/integrations/deploy/integrations.service   # fill in IP / PROXYIP
+sudo cp /opt/integrations/deploy/integrations.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now policy-search
-systemctl status policy-search
+sudo systemctl enable --now integrations
+journalctl -u integrations -f
 ```
 
-## 8. Verify
+When the unit file changes in git, repeat the `cp` and `daemon-reload`, because CD
+only syncs the unit file and doesn't reinstall it.
+
+> **Migrating from the old `policy-search` unit:** run
+> `sudo systemctl disable --now policy-search` before step 6 (it holds port 80), then
+> remove `/etc/systemd/system/policy-search.service`.
+
+## 7. Verify
 
 ```sh
-curl http://158.39.201.47/health      # {"status":"ok","data_loaded":true}
-journalctl -u policy-search -f        # live logs
+curl http://IP/health                  # policy-search: {"status":"ok","data_loaded":true}
+curl 'http://IP/rek/search?q=HIPEC'    # rek-search: 4 hits
 ```
 
-After this, pushing a change to `services/policy-search/` on `main` (or running the
-workflow manually) will sync the files and restart the service automatically.
+rek-search needs outbound HTTPS to `soknad.rekportalen.no`. If an HTTPS reverse
+proxy fronts the VM, forward all paths (including `/rek/`) unchanged to port 80, and
+allow at least 120 s read timeout for slow REK searches.

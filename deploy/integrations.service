@@ -1,0 +1,43 @@
+[Unit]
+Description=Gunicorn serving all DSW integrations (policy-search, rek-search) on one port
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Run as a non-root user for safety.
+User=www-data
+Group=www-data
+
+# services/gateway.py routes by path: /rek/* -> rek-search, everything else -> policy-search.
+WorkingDirectory=/opt/integrations/services
+
+# Production mode: skip dev-only .env loading in the apps.
+Environment=ENV=production
+# Optional server-only settings (e.g. DATA_FILE); "-" = a missing file is fine.
+EnvironmentFile=-/opt/integrations/.env
+
+# Replace IP / PROXYIP. rek-search calls REK upstream (up to ~80s worst case), so
+# threads keep slow REK requests from blocking policy-search.
+ExecStart=/usr/bin/gunicorn \
+          -w 3 \
+          --threads 4 \
+          --preload \
+          --bind IP:80 \
+          --forwarded-allow-ips="PROXYIP" \
+          --timeout 120 \
+          --max-requests 1000 --max-requests-jitter 100 \
+          gateway:application
+
+# Allow binding to the privileged port 80 as a non-root user.
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+Restart=on-failure
+RestartSec=5
+
+# View logs with: journalctl -u integrations
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

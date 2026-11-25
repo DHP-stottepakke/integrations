@@ -1,23 +1,28 @@
-name: Deploy policy-search
+name: Deploy
 
-# Lean CD: when the policy-search code or data changes on main, sync the
-# files to the server over SSH (dedicated key) and restart the service.
+# Lean CD: all integrations run in one Gunicorn process (systemd unit
+# "integrations", entry point services/gateway.py). When anything under
+# services/ or deploy/ changes on main, sync it to the server over SSH
+# (dedicated key) and restart the unit.
 on:
   push:
     branches: [main]
     paths:
-      - 'services/policy-search/**'
+      - 'services/**'
+      - 'deploy/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 # Never run two deploys at once; let an in-flight one finish.
 concurrency:
-  group: deploy-policy-search
+  group: deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,21 +33,21 @@ jobs:
           printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "SSH=ssh -i $HOME/.ssh/id_deploy -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
 
       - name: Sync files
         # --delete removes files on the server that no longer exist in git.
-        # The server-only .env is excluded, so --delete never touches it.
+        # Server-only .env files are excluded, so --delete never touches them.
+        # deploy/ (the systemd unit) is synced for reference; installing it into
+        # /etc/systemd/system stays a manual step (see deploy/DEPLOY.md).
         run: |
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes" \
+          rsync -az --delete -e "$SSH" \
             --exclude='__pycache__' --exclude='.env' \
-            services/policy-search/ \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/opt/integrations/services/policy-search/"
+            services/ "$TARGET:/opt/integrations/services/"
+          rsync -az --delete -e "$SSH" \
+            deploy/ "$TARGET:/opt/integrations/deploy/"
 
       - name: Restart service
         # Requires a narrow passwordless sudoers grant on the server
         # (see deploy/DEPLOY.md). The service itself keeps running as www-data.
-        run: |
-          ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "sudo systemctl restart policy-search"
+        run: $SSH "$TARGET" "sudo systemctl restart integrations"

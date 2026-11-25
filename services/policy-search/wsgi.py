@@ -1,12 +1,15 @@
 # wsgi.py
 import os
-from dotenv import load_dotenv, find_dotenv
 
-# load .env only when not in production
+# load .env only when not in production (python-dotenv is optional, dev-only)
 if os.environ.get("ENV", os.environ.get("FLASK_ENV", "development")) != "production":
-    dotenv_path = find_dotenv(usecwd=True)
-    if dotenv_path:
-        load_dotenv(dotenv_path)
+    try:
+        from dotenv import load_dotenv, find_dotenv
+        dotenv_path = find_dotenv(usecwd=True)
+        if dotenv_path:
+            load_dotenv(dotenv_path)
+    except ImportError:
+        pass
 
 # search.py already calls load_data() at import time,
 # so there is no need to call it again here.

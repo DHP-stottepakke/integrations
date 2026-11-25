@@ -18,7 +18,10 @@ app = Flask(__name__)
 
 # Configuration defaults
 CONFIG = {
-    'data_file': os.getenv('DATA_FILE', 'policies.json'),
+    # Relative paths resolve against this file's folder, not the working directory,
+    # so the app works both standalone and when mounted by services/gateway.py.
+    'data_file': os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              os.getenv('DATA_FILE', 'policies.json')),
     'case_sensitive': False,
     'search_fields': ['name', 'alternateName'],
     'match_type': 'partial',
