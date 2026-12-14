@@ -1,0 +1,790 @@
+{
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	"name": {
+		"@language": "en",
+		"@value": "Institutional Policies"
+	},
+	"itemListElement": [
+		{
+			"@type": "ListItem",
+			"position": 1,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "University of Inland Norway"
+					},
+					{
+						"@language": "no",
+						"@value": "Universitetet i Innlandet"
+					}
+				],
+				"alternateName": "INN",
+				"url": "https://www.inn.no",
+				"identifier": "https://ror.org/02dx4dc92",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "INN Open Science Policy"
+						},
+						"url": "https://www.inn.no/bibliotek/forskningsstotte/publisere/apen-vitenskap/",
+						"dateCreated": "2022-05"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "INN Research Data Management Policy"
+						},
+						"url": "https://www.inn.no/bibliotek/forskningsstotte/forskningsdata/retningslinjer-for-forskningsdata/",
+						"dateCreated": "2025-02-12"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "INN Privacy Policy"
+						},
+						"url": "https://www.inn.no/om-universitetet/personvern/generell-personvernerklering/",
+						"dateCreated": "2025-08-18"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy & Research Ethics at INN"
+						},
+						"url": "https://www.inn.no/bibliotek/forskningsstotte/personvern-og-forskningsetikk/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Health Research at INN"
+						},
+						"url": "https://www.inn.no/bibliotek/forskningsstotte/personvern-og-forskningsetikk/rutiner-for-helseforskning/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Collection of Personal Data for Research Projects (student projects) at INN"
+						},
+						"url": "https://www.inn.no/bibliotek/oppgaveskriving/datainnsamling-og-personvern/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "INN Data Storage Guide"
+						},
+						"url": "https://www.inn.no/bibliotek/forskningsstotte/forskningsdata/datahandtering-verktoy-og-lagring/",
+						"dateCreated": ""
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 2,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "Nord University"
+					},
+					{
+						"@language": "no",
+						"@value": "Nord universitet"
+					}
+				],
+				"alternateName": "Nord",
+				"url": "https://www.nord.no",
+				"identifier": "https://ror.org/030mwrt98",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Guidelines for management of research data at Nord University"
+						},
+						"url": "https://www.nord.no/sites/default/files/inline-images/Guidelines%20research%20data%20management.pdf",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Research Data at Nord University"
+						},
+						"url": "https://www.nord.no/en/research/researchers/research-data",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Guidelines for processing of personal data at Nord University"
+						},
+						"url": "https://nord.datakvalitet.net/docs/pub/DOK00338.htm",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Processing of personal data in research projects at Nord University"
+						},
+						"url": "https://www.nord.no/en/research/for-researchers/data-protection-in-research",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Students' responsibility for privacy protection in writing assignments at Nord University"
+						},
+						"url": "https://www.nord.no/en/about/privacy/privacy-protection-in-writing-assignments",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "Storage and sharing guide for research data at Nord University"
+						},
+						"url": "https://nord.datakvalitet.net/Portal/1/32/35?sid=1&mid=17&nav=0#rtcShowDoc-358-0",
+						"dateCreated": ""
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 3,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "Norwegian University of Science and Technology"
+					},
+					{
+						"@language": "no",
+						"@value": "Norges teknisk-naturvitenskapelige universitet"
+					}
+				],
+				"alternateName": "NTNU",
+				"url": "https://www.ntnu.edu",
+				"identifier": "https://ror.org/05xg72x27",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policy for Open Science at NTNU"
+						},
+						"url": "https://www.ntnu.edu/policy-for-open-science",
+						"dateCreated": "2020-10-02"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "NTNU privacy policy"
+						},
+						"url": "https://i.ntnu.no/wiki/-/wiki/English/NTNU+-+privacy+policy",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Collection of personal data for research projects at NTNU"
+						},
+						"url": "https://i.ntnu.no/wiki/-/wiki/English/Collection+of+personal+data+for+research+projects",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Handling data from health research at NTNU"
+						},
+						"url": "https://i.ntnu.no/wiki/-/wiki/English/Handling+data+from+health+research",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Collection of personal data for research projects (student projects) at NTNU"
+						},
+						"url": "https://i.ntnu.no/wiki/-/wiki/English/Collection+of+personal+data+for+research+projects",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "NTNU Data storage guide"
+						},
+						"url": "https://i.ntnu.no/wiki/-/wiki/English/Data+storage+guide",
+						"dateCreated": ""
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 4,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "OsloMet – Oslo Metropolitan University"
+					},
+					{
+						"@language": "no",
+						"@value": "OsloMet - Storbyuniversitetet"
+					}
+				],
+				"alternateName": "OsloMet",
+				"url": "https://www.oslomet.no",
+				"identifier": "https://ror.org/04q12yn84",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policy for the Management of Research Data at OsloMet"
+						},
+						"url": "https://ansatt.oslomet.no/en/h%C3%A5ndtering-tilgjengeliggj%C3%B8ring-forskningsdata",
+						"dateCreated": "2025-03-12"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policy for security, information security and privacy at OsloMet (in Norwegian)"
+						},
+						"url": "https://ansatt.oslomet.no/en/policy-for-sikkerhet-informasjonssikkerhet-personvern",
+						"dateCreated": "2024-04-08"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Classification of Data at OsloMet"
+						},
+						"url": "https://ansatt.oslomet.no/en/klassifisering",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Storing and processing data in a bachelor's and master's thesis at OsloMet"
+						},
+						"url": "https://student.oslomet.no/en/lagre-og-behandle-data-i-studieoppgaver",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "Research Data - From Planning to Reuse at OsloMet"
+						},
+						"url": "https://ansatt.oslomet.no/en/lagring-av-forskningsdata",
+						"dateCreated": "2026-02-03"
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 5,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "University of Agder"
+					},
+					{
+						"@language": "no",
+						"@value": "Universitetet i Agder"
+					}
+				],
+				"alternateName": "UiA",
+				"url": "https://www.uia.no",
+				"identifier": "https://ror.org/03x297z98",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Principles and guidelines for management of research data at UiA"
+						},
+						"url": "https://libguides.uia.no/ld.php?content_id=35816744",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy statement for research activity at UiA"
+						},
+						"url": "https://www.uia.no/english/about-uia/acts-and-regulations/privacy/privacy-statement-for-research.html",
+						"dateCreated": "2024-05-30"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Procedures for processing of personal data in research at UiA"
+						},
+						"url": "https://www.uia.no/om-uia/regelverk-og-retningslinjer/personvern/rutiner-personopplysningar-i-forsking.html",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Guidelines for personal data in student projects at UiA"
+						},
+						"url": "https://www.uia.no/english/about-uia/acts-and-regulations/privacy/guidelines-for-personal-data-in-student-projects.html",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "UiA data storage guide"
+						},
+						"url": "https://www.uia.no/intranett/english/work-support/privacy-and-information-security/handle-and-store-information/storage-guide.html",
+						"dateCreated": "2025-10-15"
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 6,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "University of Bergen"
+					},
+					{
+						"@language": "no",
+						"@value": "Universitetet i Bergen"
+					}
+				],
+				"alternateName": "UiB",
+				"url": "https://www.uib.no",
+				"identifier": "https://ror.org/03zga2b32",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policy for Open Science at UiB"
+						},
+						"url": "https://www.uib.no/en/foremployees/142184/university-bergen-policy-open-science",
+						"dateCreated": "2022-11-24"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy policy for UiB"
+						},
+						"url": "https://www.uib.no/en/personaldata/130126/privacy-policy-university-bergen",
+						"dateCreated": "2020-01-10"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Procedures for research that processes personal data at UiB"
+						},
+						"url": "https://www4.uib.no/en/research/research-ethics/procedures-for-research-that-processes-personal-data-at-uib",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Ethics and data protection in medical and health research at UiB"
+						},
+						"url": "https://www4.uib.no/en/research/research-ethics/ethics-and-data-protection-in-medical-and-health-research",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Ethics and data protection in student assignments at UiB"
+						},
+						"url": "https://www4.uib.no/en/research/research-ethics/ethics-and-data-protection-in-student-assignments",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "UiB Storage guide"
+						},
+						"url": "https://www.uib.no/en/foremployees/153608/storage-guide",
+						"dateCreated": "2025-07-02"
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 7,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "University of Oslo"
+					},
+					{
+						"@language": "no",
+						"@value": "Universitetet i Oslo"
+					}
+				],
+				"alternateName": "UiO",
+				"url": "https://www.uio.no",
+				"identifier": "https://ror.org/01xtthb56",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policies and guidelines for research data management at UiO"
+						},
+						"url": "https://www.uio.no/english/for-employees/support/research/research-data-management/policies-guidelines.html",
+						"dateCreated": "2024-09-24"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy declarations for UiO"
+						},
+						"url": "https://www.uio.no/english/about/regulations/privacy-declarations/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Processing of personal data in research projects at UiO"
+						},
+						"url": "https://www.uio.no/english/for-employees/support/privacy-dataprotection/personal-data-in-research.html/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "UiO Quality assurance system for health and medical research"
+						},
+						"url": "https://www.uio.no/english/for-employees/support/research/quality-system-for-health-research/index.html",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy protection and research papers (student projects) at UiO"
+						},
+						"url": "https://www.uio.no/english/studies/examinations/privacy-protection/",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "UiO Data storage guide"
+						},
+						"url": "https://www.uio.no/english/services/it/security/lsis/storage-guide.html",
+						"dateCreated": "2026-02-02"
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 8,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "University of Stavanger"
+					},
+					{
+						"@language": "no",
+						"@value": "Universitetet i Stavanger"
+					}
+				],
+				"alternateName": "UiS",
+				"url": "https://www.uis.no",
+				"identifier": "https://ror.org/02qte9q33",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Policy for Open Science at UiS (in Norwegian)"
+						},
+						"url": "https://opengov.360online.com/Meetings/UIS/File/Details/1359416.PDF?fileName=Politikk%20for%20%C3%A5pen%20forskning&fileSize=129472",
+						"dateCreated": "2025-06-02"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "UiS guidelines for research data management (in Norwegian)"
+						},
+						"url": "https://opengov.360online.com/Meetings/UIS/File/Details/1359413.PDF?fileName=Retningslinjer%20forskningsdata&fileSize=123792",
+						"dateCreated": "2025-06-02"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy policy for UiS (in Norwegian, requires login)"
+						},
+						"url": "https://liveuis.sharepoint.com/sites/Arbeidsstoette/Shared%20Documents/Informasjonssikkerhet%20og%20Personvern/UiS%20politikk%20for%20informasjonssikkerhet%20og%20personvern.pdf?csf=1&e=pA9bx5&CID=50a424c2-2afc-4fa3-ba24-d27f15d5c6c9",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Procedures for research that processes personal data at UiS (requires login)"
+						},
+						"url": "https://liveuis.sharepoint.com/sites/Arbeidsstoette/SitePages/Information-security-and-privacy(1).aspx",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesStudentProjects",
+						"name": {
+							"@language": "en",
+							"@value": "Information security and data privacy for students at UiS"
+						},
+						"url": "https://www.uis.no/en/infosec",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "UiS Storage guide"
+						},
+						"url": "https://www.uis.no/en/regulations/data-storage-guide",
+						"dateCreated": ""
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 9,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "UiT The Arctic University of Norway"
+					},
+					{
+						"@language": "no",
+						"@value": "UiT Norges arktiske universitet"
+					}
+				],
+				"alternateName": "UiT",
+				"url": "https://www.uit.no",
+				"identifier": "https://ror.org/00wge5k78",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "ResearchDataManagementPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "UiT Principles and guidelines for management of research data"
+						},
+						"url": "https://en.uit.no/research/research-dataportal/art?p_document_id=729171#mod_729184",
+						"dateCreated": "2017-09-01"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Data protection / Privacy at UiT"
+						},
+						"url": "https://en.uit.no/om/informationsecurity#kapittel_705927",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Processing of personal data in research projects at UiT"
+						},
+						"url": "https://en.uit.no/research/ethics/art?p_document_id=754184",
+						"dateCreated": ""
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "UiT Research data portal - Processing and storage"
+						},
+						"url": "https://en.uit.no/research/research-dataportal/art?p_document_id=729174",
+						"dateCreated": "2022-01-03"
+					}
+				]
+			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 10,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "Oslo University Hospital"
+					},
+					{
+						"@language": "no",
+						"@value": "Oslo universitetssykehus"
+					}
+				],
+				"alternateName": "OUS",
+				"url": "https://www.oslo-universitetssykehus.no",
+				"identifier": "https://ror.org/00j9c2840",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Open access at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/forskningsstotte/publisering-og-forskningsformidling/apen-tilgang-og-vitenarkiv/",
+						"dateCreated": "2025-11-12"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy statements for OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/personvernerklering/",
+						"dateCreated": "2026-06-23"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Reporting processing of personal data to the Data Protection Officer or Information Security Lead at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/ny-felles-melderutine-til-personvernombud-eller-informasjonssikkerhetsleder/",
+						"dateCreated": "2025-09-15"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Health research projects at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/forskningsstotte/helseforskningsprosjekter/",
+						"dateCreated": "2025-03-26"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "Collection and storage of data at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/innsamling-og-lagring-av-data/",
+						"dateCreated": "2025-09-15"
+					}
+				]
+			}
+		}
+	]
+}
