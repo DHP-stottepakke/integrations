@@ -713,6 +713,78 @@
 					}
 				]
 			}
+		},
+		{
+			"@type": "ListItem",
+			"position": 10,
+			"item": {
+				"@type": "Organization",
+				"name": [
+					{
+						"@language": "en",
+						"@value": "Oslo University Hospital"
+					},
+					{
+						"@language": "no",
+						"@value": "Oslo universitetssykehus"
+					}
+				],
+				"alternateName": "OUS",
+				"url": "https://www.oslo-universitetssykehus.no",
+				"identifier": "https://ror.org/00j9c2840",
+				"owns": [
+					{
+						"@type": "Thing",
+						"additionalType": "OpenSciencePolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Open access at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/forskningsstotte/publisering-og-forskningsformidling/apen-tilgang-og-vitenarkiv/",
+						"dateCreated": "2025-11-12"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyPolicy",
+						"name": {
+							"@language": "en",
+							"@value": "Privacy statements for OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/personvernerklering/",
+						"dateCreated": "2026-06-23"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Reporting processing of personal data to the Data Protection Officer or Information Security Lead at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/ny-felles-melderutine-til-personvernombud-eller-informasjonssikkerhetsleder/",
+						"dateCreated": "2025-09-15"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "PrivacyRoutinesMedicalResearch",
+						"name": {
+							"@language": "en",
+							"@value": "Health research projects at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/forskningsstotte/helseforskningsprosjekter/",
+						"dateCreated": "2025-03-26"
+					},
+					{
+						"@type": "Thing",
+						"additionalType": "StorageGuide",
+						"name": {
+							"@language": "en",
+							"@value": "Collection and storage of data at OUS (in Norwegian)"
+						},
+						"url": "https://www.oslo-universitetssykehus.no/personvern/innsamling-og-lagring-av-data/",
+						"dateCreated": "2025-09-15"
+					}
+				]
+			}
 		}
 	]
 }
