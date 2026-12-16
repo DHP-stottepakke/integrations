@@ -1,0 +1,109 @@
+name: Release
+
+# Continuous delivery, pull-based: this workflow only BUILDS and PUBLISHES a release.
+# It never touches a server. The app VM (managed by the nrec-ansible repo) polls the
+# latest release every few minutes, checks the checksum, installs it into a fresh
+# venv, and switches over (rolling back on a failed health check).
+#
+# Release assets:
+#   integrations-<tag>.tar.gz         services/ + requirements.lock + VERSION
+#   integrations-<tag>.tar.gz.sha256
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Releases are only ever built from main.
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write       # create the release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # Lowest Python on the target hosts (Debian 12 = 3.11, Debian 13 = 3.13),
+          # so environment markers in the lock cover both.
+          python-version: '3.11'
+
+      - name: Lock dependencies (with hashes)
+        run: |
+          python -m pip install --quiet pip-tools
+          pip-compile --quiet --generate-hashes --allow-unsafe --strip-extras \
+            --output-file requirements.lock \
+            services/*/requirements.txt
+          cat requirements.lock
+
+      - name: Install exactly what the server will install
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet --require-hashes --only-binary=:all: -r requirements.lock
+
+      - name: Smoke test (no network calls)
+        working-directory: services
+        env:
+          ENV: production
+        run: |
+          /tmp/venv/bin/python - <<'EOF'
+          import json
+          from werkzeug.test import Client
+          import gateway
+
+          c = Client(gateway.application)
+
+          def check(path, expect=200):
+              r = c.get(path)
+              assert r.status_code == expect, f"{path}: HTTP {r.status_code} {r.get_data(as_text=True)[:200]}"
+              print(f"ok  {path}  {r.status_code}")
+              return r
+
+          check("/health")
+          check("/rek/health")
+          body = json.loads(check("/policies/search?q=university").get_data())
+          assert body, "policy search returned an empty body"
+          EOF
+
+      - name: Build tarball
+        id: build
+        run: |
+          tag="r$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          name="integrations-${tag}.tar.gz"
+          printf 'tag=%s\ncommit=%s\nbuilt=%s\n' "$tag" "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > VERSION
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+              --exclude='__pycache__' --exclude='*.py[co]' --exclude='.env*' \
+              -czf "$name" services requirements.lock VERSION
+          sha256sum "$name" > "$name.sha256"
+          tar -tzf "$name"
+          echo "tag=$tag"   >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.build.outputs.tag }}
+          NAME: ${{ steps.build.outputs.name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists (re-run on the same commit); nothing to do."
+            exit 0
+          fi
+          gh release create "$TAG" "$NAME" "$NAME.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes "Automated release of ${GITHUB_SHA} from main. Picked up by the app VM within ~5 minutes." \
+            --latest

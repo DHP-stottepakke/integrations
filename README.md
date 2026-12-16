@@ -15,10 +15,7 @@ they all run in one Gunicorn process on one port, routed by path through
 ```text
 integrations/
 ├── .github/workflows/
-│   └── deploy.yml                 # CD: sync + restart on push to main
-├── deploy/
-│   ├── integrations.service       # systemd unit (source of truth)
-│   └── DEPLOY.md                  # one-time server setup
+│   └── release.yml                # CD: test + build + publish a release on push to main
 └── services/
     ├── gateway.py                 # single WSGI entry point, routes by path prefix
     ├── policy-search/             # the policy search API (Flask + Gunicorn)
@@ -110,18 +107,28 @@ curl 'http://127.0.0.1:8000/rek/search?q=HIPEC'
 
 ## Deployment (CD)
 
-On every push to `main` that touches `services/` or `deploy/`, or when run manually,
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+This repo contains no deployment code and no server credentials. The servers (an nginx
+proxy and the app VM on NREC) are provisioned and configured by the separate
+**nrec-ansible** repository, which also holds the systemd units and the proxy config.
 
-1. logs in to the server over SSH with a dedicated key,
-2. `rsync`s `services/` to `/opt/integrations/services/` and `deploy/` to
-   `/opt/integrations/deploy/`, and
-3. restarts the systemd unit `integrations` (which runs as `www-data`).
+Delivery is pull-based:
 
-Required GitHub secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`. The
-one-time server setup is in [deploy/DEPLOY.md](deploy/DEPLOY.md). Server-only `.env`
-files are never synced. `requirements.txt` changes are synced but not installed, so
-re-run `pip install` on the server when they change.
+1. On every push to `main` that touches `services/` (or when run manually),
+   [`.github/workflows/release.yml`](.github/workflows/release.yml) locks the
+   dependencies with hashes (`requirements.lock`), installs them, smoke-tests
+   `gateway.application`, and publishes a GitHub release `r<YYYYMMDD>-<sha>` with
+   `integrations-<tag>.tar.gz` and its `.sha256`.
+2. Within about 5 minutes, a systemd timer on the app VM picks up the latest release.
+   It checks the checksum, installs into a fresh venv, switches over, and checks
+   `/health` and `/rek/health`. If a check fails, it rolls back to the previous release.
+
+Dependency changes in any `services/*/requirements.txt` are picked up automatically.
+Nothing needs to be installed on the server by hand.
+
+To roll back or pin a version: on the app VM run
+`sudo -u integrations-deploy integrations-update --to <tag>`, or set
+`integrations_release: <tag>` in nrec-ansible and re-run it with `--tags app`. A
+pinned tag stops the timer from moving forward. Set it back to `latest` to resume.
 
 ## Adding a new integration
 
@@ -129,5 +136,5 @@ re-run `pip install` on the server when they change.
    path prefix (e.g. `/<name>/...`), plus a `requirements.txt`. Prefer the stdlib.
 2. Mount it in [`services/gateway.py`](services/gateway.py): add its folder to the
    `sys.path` loop, import it, and add `("/<name>", app)` to `ROUTES`.
-3. If it has new dependencies, `pip install` them on the server. Then push; CD and
-   the systemd unit need no changes.
+3. Add its dependencies to its `requirements.txt`. Then push. The release workflow
+   locks and ships them, and the server needs no changes.
